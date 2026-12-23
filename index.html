@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chowkablock</title>
+<meta name="description" content="A busy junction with no lanes. The same traffic twice: a timer runs one set of lights, a neural network that learned by trying runs the other.">
+<meta property="og:title" content="Chowkablock">
+<meta property="og:description" content="A busy junction with no lanes. A timer runs one set of lights, an AI runs the other. Same traffic. Or take the lights yourself.">
+<meta property="og:image" content="https://ayazai.github.io/chowkablock/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Two copies of a busy four-way junction, seen from above"></canvas>
+<header>
+  <h1>Chowkablock</h1>
+  <p id="line">No lanes. Same traffic, same second, two ways to run the lights.</p>
+</header>
+<main>
+  <section class="side" id="A" aria-label="Left junction"></section>
+  <section class="side" id="B" aria-label="Right junction"></section>
+</main>
+<footer>
+  <p id="score" aria-live="off"></p>
+  <div class="tools">
+    <fieldset id="level"><legend>Traffic</legend></fieldset>
+    <fieldset id="speed"><legend>Speed</legend></fieldset>
+    <button id="crowd" type="button">Let the cricket crowd out</button>
+    <button id="sight" type="button" aria-pressed="false">See what the AI sees</button>
+    <button id="sound" type="button" aria-pressed="false">Sound</button>
+    <button id="again" type="button">Start over</button>
+  </div>
+</footer>
+<script type="module" src="chowkablock.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+@font-face { font-family: Rakkas; src: url(font/rakkas-latin.woff2); unicode-range: U+0000-05FF, U+2000-22FF; }
+@font-face { font-family: Rakkas; src: url(font/rakkas-arabic.woff2); unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: Hind; font-weight: 500; src: url(font/hind-500.woff2); }
+@font-face { font-family: Hind; font-weight: 700; src: url(font/hind-700.woff2); }
+:root { --marigold: #f6b52e; --ink: #46101f; --teal: #0a6460; --cream: #fff4da; --pink: #ff5d9e; --red: #cf2238; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--marigold); color: var(--ink); font: 500 16px/1.35 Hind, system-ui, sans-serif; }
+body { display: grid; grid-template-rows: auto 1fr auto; height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+header, main, footer { position: relative; pointer-events: none; }
+header { padding: 18px 28px 0; display: flex; align-items: baseline; gap: 6px 22px; flex-wrap: wrap; }
+h1 { font: 400 clamp(38px, 4.6vw, 68px)/0.95 Rakkas, serif; color: var(--red); letter-spacing: 0; }
+#line { font-size: clamp(15px, 1.25vw, 19px); max-width: 70ch; }
+main { display: grid; gap: 6px; grid-template-columns: 1fr 1fr; min-height: 0; }
+.side { position: relative; min-width: 0; min-height: 0; }
+.plate { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); width: min(430px, 94%); pointer-events: auto; background: var(--teal); color: var(--cream); border-radius: 10px; padding: 10px 16px 12px; box-shadow: inset 0 0 0 2px var(--teal), inset 0 0 0 4px var(--marigold); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 14px; }
+#B .plate { background: var(--red); box-shadow: inset 0 0 0 2px var(--red), inset 0 0 0 4px var(--marigold); }
+.plate label { font-size: 14px; }
+.plate select { display: block; width: 100%; font: 700 18px/1.2 Hind, sans-serif; color: inherit; background: transparent; border: 0; border-bottom: 2px solid rgb(255 255 255 / .45); padding: 4px 0 3px; cursor: pointer; }
+.plate select option { color: #222; background: #fff; }
+.num { text-align: right; line-height: 1; }
+.num b { font: 400 46px/0.95 Rakkas, serif; display: block; min-width: 2.2ch; font-variant-numeric: tabular-nums; }
+.num span { font-size: 13px; }
+.practice { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; font-size: 14px; padding-top: 4px; }
+.practice input { flex: 1; min-width: 0; accent-color: var(--marigold); height: 26px; cursor: pointer; }
+.practice output { min-width: 9.5em; text-align: right; }
+.go { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; border: 3px solid var(--cream); background: var(--ink); color: var(--cream); font: 700 15px/1 Hind, sans-serif; border-radius: 99px; min-width: 58px; height: 44px; padding: 3px 14px 0; cursor: pointer; }
+.go[data-on="1"] { background: #0f9a62; }
+.vote { position: absolute; transform: translate(-50%, -50%); background: var(--ink); color: var(--cream); font-size: 14px; border-radius: 6px; padding: 4px 9px 2px; white-space: nowrap; }
+.vote[data-on="1"] { background: #0f9a62; }
+.tail { position: absolute; transform: translate(-50%, -50%); background: var(--cream); color: var(--ink); font-weight: 700; font-size: 14px; border-radius: 6px; padding: 4px 9px 2px; white-space: nowrap; }
+footer { padding: 8px 28px 16px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; justify-content: space-between; }
+#score { font-size: 18px; max-width: 44ch; min-height: 2.7em; display: flex; align-items: center; flex: 1 1 300px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; pointer-events: auto; }
+fieldset { border: 0; padding: 0; display: flex; background: rgb(70 16 31 / .13); border-radius: 8px; overflow: hidden; }
+legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tools label { cursor: pointer; } .tools input { position: absolute; opacity: 0; }
+.tools label span, .tools button { display: inline-flex; align-items: center; height: 40px; padding: 3px 14px 0; font: 700 15px/1 Hind, sans-serif; }
+.tools label:has(:checked) span { background: var(--ink); color: var(--cream); }
+.tools button { border: 2px solid var(--ink); background: transparent; color: var(--ink); border-radius: 8px; cursor: pointer; }
+.tools button:hover { background: rgb(70 16 31 / .12); } .tools button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+.tools button:disabled { opacity: .4; cursor: default; }
+#crowd { background: var(--ink); color: var(--cream); } #crowd:hover { background: #6a1a30; }
+:focus-visible, label:has(:focus-visible) span { outline: 3px solid #1c6dd0; outline-offset: 2px; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  header { padding: 10px 16px 0; } h1 { font-size: 38px; } #line { font-size: 14px; }
+  main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .plate { padding: 6px 13px 7px; bottom: 2px; width: min(400px, 94%); } .plate select { font-size: 16px; padding: 1px 0; } .plate label { font-size: 13px; } .num b { font-size: 32px; } .num span { font-size: 12px; } .practice { padding-top: 0; font-size: 13px; }
+  footer { padding: 4px 12px 10px; gap: 4px; } #score { font-size: 15px; min-height: 2.7em; flex-basis: 100%; }
+  .tools { gap: 6px; } .tools label span, .tools button { height: 38px; padding: 3px 9px 0; font-size: 14px; }
+  .go { min-width: 46px; height: 38px; padding: 3px 9px 0; font-size: 14px; border-width: 2px; }
+  #sound { order: -1; } #level, #speed { order: -2; } #again { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: 12px; }
+}
+@media (max-height: 480px) {
+  header { padding-top: 6px; } h1 { font-size: 28px; } #line, #score { display: none; } footer { padding: 4px 16px 6px; justify-content: center; }
+  .plate { padding: 4px 12px 5px; } .plate select { font-size: 15px; padding: 0; } .plate label { font-size: 12px; } .num b { font-size: 26px; } .num span { font-size: 11px; }
+  .tools { flex-wrap: nowrap; } .tools label span, .tools button { height: 34px; padding: 3px 8px 0; font-size: 13px; white-space: nowrap; } #again { position: static; }
+}
